@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <meta
+      name="description"
+      content="Impor dan telusuri rekap data piutang dari file Excel."
+    />
+    <title>Rekap Piutang</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Rekap Piutang, beranda">
+          <span class="brand-mark" aria-hidden="true">RP</span>
+          <span>RuangPiutang</span>
+        </a>
+        <span class="local-note"><span class="local-dot"></span> Data diproses di perangkat ini</span>
+      </header>
+
+      <main>
+        <section class="intro">
+          <p class="eyebrow">KEUANGAN &amp; ADMINISTRASI</p>
+          <h1>Rekap piutang</h1>
+          <p class="intro-copy">
+            Impor file Excel untuk melihat, mencari, dan memantau data tagihan dalam satu tampilan.
+          </p>
+        </section>
+
+        <section class="import-card" aria-labelledby="import-title">
+          <div class="import-copy">
+            <span class="upload-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14.5v4A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-4" />
+              </svg>
+            </span>
+            <div>
+              <h2 id="import-title">Mulai dengan file Excel</h2>
+              <p id="file-name">Pilih workbook Excel .xlsx dari perangkat Anda.</p>
+            </div>
+          </div>
+          <label class="button button-primary file-button" for="file-input">Pilih file Excel</label>
+          <input id="file-input" type="file" accept=".xlsx" hidden />
+          <p id="import-error" class="error-message" role="alert" hidden></p>
+        </section>
+
+        <section id="workspace" hidden aria-label="Data piutang">
+          <div class="summary-grid">
+            <article class="summary-card">
+              <span class="summary-label">Total data</span>
+              <strong id="record-count">0</strong>
+              <span class="summary-foot">baris pada sheet terpilih</span>
+            </article>
+            <article class="summary-card summary-total">
+              <span class="summary-label">Total tagihan</span>
+              <strong id="invoice-total">Rp0</strong>
+              <span class="summary-foot">jumlah nilai numerik</span>
+            </article>
+            <article class="summary-card">
+              <span class="summary-label">Status tercatat</span>
+              <strong id="status-count">0</strong>
+              <span class="summary-foot">jenis status berbeda</span>
+            </article>
+          </div>
+
+          <section class="data-card">
+            <div class="data-heading">
+              <div>
+                <p class="eyebrow">RINCIAN TAGIHAN</p>
+                <h2>Data piutang</h2>
+                <p id="sheet-note" class="sheet-note"></p>
+              </div>
+              <label class="sheet-picker">
+                <span>Sheet</span>
+                <select id="sheet-select" aria-label="Pilih sheet"></select>
+              </label>
+            </div>
+
+            <div class="toolbar">
+              <label class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="10.8" cy="10.8" r="6.8" />
+                  <path d="m16 16 4 4" />
+                </svg>
+                <input id="search-input" type="search" placeholder="Cari nama kegiatan, invoice, status..." />
+              </label>
+              <label class="status-picker">
+                <span>Status</span>
+                <select id="status-select" aria-label="Filter berdasarkan status">
+                  <option value="">Semua status</option>
+                </select>
+              </label>
+              <span id="visible-count" class="visible-count"></span>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead><tr id="table-head"></tr></thead>
+                <tbody id="table-body"></tbody>
+              </table>
+              <div id="empty-state" class="empty-state" hidden>
+                <span class="empty-icon" aria-hidden="true">⌕</span>
+                <strong id="empty-title">Belum ada data</strong>
+                <p id="empty-copy">Pilih sheet yang berisi tabel rekap piutang.</p>
+              </div>
+            </div>
+          </section>
+          <p class="privacy-note">File tidak dikirim ke server. Nilai sel ditampilkan dari workbook yang Anda pilih.</p>
+        </section>
+      </main>
+      <footer>Rekap Piutang <span>·</span> Alat bantu pengelolaan tagihan</footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
